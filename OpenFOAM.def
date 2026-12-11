@@ -1,0 +1,60 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%labels
+    Author Meghaj
+    Application OpenFOAM
+    Version v2606
+
+%post
+    set -e
+
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        git \
+        ca-certificates \
+        flex \
+        bison \
+        wget \
+        cmake \
+        libopenmpi-dev \
+        openmpi-bin \
+        zlib1g-dev \
+        libscotch-dev \
+        libptscotch-dev \
+        gnuplot \
+        libxt-dev \
+        libboost-system-dev \
+        libboost-thread-dev \
+        libreadline-dev \
+        libncurses-dev \
+        libfftw3-dev \
+        libfl-dev \
+        libcgal-dev \
+        pkg-config \
+        libmetis-dev \
+        gawk
+
+    mkdir -p /opt/OpenFOAM /workspace /case
+
+    cd /opt/OpenFOAM
+    wget https://dl.openfoam.com/source/v2606/OpenFOAM-v2606.tgz
+    wget https://dl.openfoam.com/source/v2606/ThirdParty-v2606.tar.gz
+    tar -xzf OpenFOAM-v2606.tgz
+    tar -xzf ThirdParty-v2606.tar.gz
+    rm OpenFOAM-v2606.tgz ThirdParty-v2606.tar.gz
+
+    cd /opt/OpenFOAM/OpenFOAM-v2606
+    /bin/bash -c '
+        source etc/bashrc || exit 1
+        ./Allwmake -j 6
+    '
+
+%environment
+    export LANG=C.UTF-8
+
+%runscript
+    #!/bin/bash
+    source /opt/OpenFOAM/OpenFOAM-v2606/etc/bashrc || exit 1
+    exec "$@"

@@ -1,0 +1,31 @@
+# Build directories
+build/
+cmake-build-*/
+bin/
+
+# Compiled files
+*.o
+*.obj
+*.so
+*.a
+*.exe
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+
+# Sensitive information
+.env
+.env.*
+*.pem
+*.key
+.sif
+
+# Apptainer container images
+*.sif
